@@ -1,9 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef } from "react";
 import { Briefcase, GraduationCap, Calendar } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { RevealHeading } from "@/components/ui/reveal-heading";
+import { SectionDecor } from "@/components/ui/section-decor";
 
 const experiences: {
   type: string;
@@ -92,9 +95,14 @@ const experiences: {
 ];
 
 export default function ExperienceSection() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 75%", "end 60%"] });
+  const lineProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, restDelta: 0.001 });
+
   return (
-    <section id="experience" className="w-full py-28 px-4 bg-gray-50 dark:bg-[#0d0d0d]">
-      <div className="container mx-auto max-w-5xl">
+    <section id="experience" className="relative w-full py-28 px-4 bg-gray-50">
+      <SectionDecor />
+      <div className="relative container mx-auto max-w-5xl">
 
         {/* Header */}
         <motion.div
@@ -105,17 +113,18 @@ export default function ExperienceSection() {
         >
           <div className="flex items-center gap-4 mb-6">
             <span className="text-xs font-bold tracking-[0.25em] text-gray-400 uppercase">02 — Experience</span>
-            <div className="flex-1 h-px bg-gray-200 dark:bg-gray-800" />
+            <div className="flex-1 h-px bg-gray-200" />
           </div>
-          <h2 className="text-6xl sm:text-7xl font-black text-gray-900 dark:text-white leading-[0.9] tracking-tight">
-            Where I&apos;ve<br />
-            <span className="text-gray-300 dark:text-gray-700">Worked</span>
-          </h2>
+          <RevealHeading first="Where I've" second="Worked" />
         </motion.div>
 
         {/* Timeline */}
-        <div className="relative">
-          <div className="absolute left-[5px] top-0 bottom-0 w-px bg-gray-200 dark:bg-gray-800" />
+        <div ref={timelineRef} className="relative">
+          <div className="absolute left-[4px] top-0 bottom-0 w-[3px] rounded-full bg-gray-200" />
+          <motion.div
+            style={{ scaleY: lineProgress }}
+            className="absolute left-[4px] top-0 bottom-0 w-[3px] rounded-full origin-top bg-gray-900"
+          />
 
           <div className="space-y-5 pl-6 sm:pl-10">
             {experiences.map((exp, i) => {
@@ -130,53 +139,50 @@ export default function ExperienceSection() {
                   className="relative group"
                 >
                   {/* Timeline dot */}
-                  <div className={cn(
-                    "absolute -left-6 sm:-left-10 top-6 w-3 h-3 rounded-full border-2 border-gray-50 dark:border-[#0d0d0d] transition-all duration-300 group-hover:scale-125",
-                    exp.accent
-                  )} />
+                  <div className="absolute -left-[26px] sm:-left-[42px] top-6 w-4 h-4 rounded-full bg-gray-900 border-[3px] border-gray-50 transition-transform duration-300 group-hover:scale-125" />
 
                   {/* Card */}
-                  <div className="relative overflow-hidden bg-white dark:bg-[#111] rounded-2xl border border-gray-100 dark:border-gray-800 p-5 sm:p-8 hover:shadow-lg dark:hover:shadow-black/40 hover:border-gray-200 dark:hover:border-gray-700 transition-all duration-300">
+                  <div className="relative overflow-hidden bg-white dark:bg-[#111] rounded-2xl border border-gray-200 p-5 sm:p-8 shadow-sm hover:-translate-y-1 hover:shadow-xl hover:border-gray-300 transition-all duration-300">
                     {/* Themed background — behind the text on desktop */}
-                    <div className="pointer-events-none absolute inset-0 hidden lg:block opacity-50 group-hover:opacity-90 transition-opacity duration-500">
+                    <div className="pointer-events-none absolute inset-0 hidden lg:block opacity-60 group-hover:opacity-100 transition-opacity duration-500">
                       <Image
                         src={exp.image}
                         alt=""
                         fill
                         sizes="960px"
-                        className="select-none object-cover object-right origin-right transition-transform duration-700 group-hover:scale-[1.03]"
+                        className="select-none object-cover object-right origin-right grayscale transition-[filter,transform] duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/30 via-45% to-transparent to-60%" />
                     </div>
 
                     {/* Themed banner — above the text on phones and tablets */}
-                    <div className="pointer-events-none relative lg:hidden -mx-5 -mt-5 sm:-mx-8 sm:-mt-8 mb-3 sm:mb-5 h-24 sm:h-44 overflow-hidden border-b border-gray-100 opacity-75">
+                    <div className="pointer-events-none relative lg:hidden -mx-5 -mt-5 sm:-mx-8 sm:-mt-8 mb-3 sm:mb-5 h-24 sm:h-44 overflow-hidden border-b border-gray-200">
                       <Image
                         src={exp.image}
                         alt=""
                         fill
                         sizes="100vw"
-                        className="select-none object-cover object-right origin-right scale-[1.3] sm:scale-100"
+                        className="select-none object-cover object-right origin-right scale-[1.3] sm:scale-100 grayscale opacity-80"
                       />
                     </div>
 
                     {/* Accent top bar that reveals on hover */}
                     <motion.div
-                      className={cn("absolute top-0 left-0 right-0 h-0.5 origin-left", exp.accent)}
+                      className="absolute top-0 left-0 right-0 h-0.5 origin-left bg-gray-900"
                       initial={{ scaleX: 0 }}
                       whileHover={{ scaleX: 1 }}
                       transition={{ duration: 0.3 }}
                     />
 
                     <div className="relative flex items-start gap-3 mb-3 sm:mb-4">
-                      <div className="hidden sm:block mt-0.5 p-2 rounded-lg bg-white/80 border border-gray-100 dark:bg-gray-800 shrink-0">
+                      <div className="hidden sm:block mt-0.5 p-2 rounded-lg bg-white border border-gray-200 dark:bg-gray-800 shrink-0">
                         <Icon className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                       </div>
                       <div>
                         <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">{exp.title}</h3>
                         <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 mt-0.5">{exp.org}</p>
                         <div className="flex items-center gap-2 flex-wrap mt-2">
-                          <span className={cn("text-xs font-semibold px-2.5 py-1 rounded-full", exp.statusStyle)}>
+                          <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gray-900 text-white">
                             {exp.status}
                           </span>
                           <span className="text-xs text-gray-500 flex items-center gap-1 whitespace-nowrap">
@@ -190,7 +196,7 @@ export default function ExperienceSection() {
 
                     <div className="relative flex flex-wrap gap-2 sm:ml-11 lg:max-w-[54%]">
                       {exp.tags.map(tag => (
-                        <span key={tag} className="px-2.5 py-1 text-xs font-medium bg-white/80 border border-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-lg">
+                        <span key={tag} className="px-2.5 py-1 text-xs font-medium bg-white border border-gray-200 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-lg">
                           {tag}
                         </span>
                       ))}

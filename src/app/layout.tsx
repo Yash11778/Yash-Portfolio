@@ -17,6 +17,7 @@ import { AchievementBadge } from "@/components/achievements/achievement-badge";
 import dynamic from "next/dynamic";
 import JsonLd from "@/components/seo/JsonLd";
 import SmoothScroll from "@/components/smooth-scroll";
+import MotionProvider from "@/components/motion-provider";
 
 // Lazy load heavy/optional components
 const ElasticCursor = dynamic(() => import("@/components/ui/ElasticCursor"), { ssr: false });
@@ -125,6 +126,7 @@ export default function RootLayout({
             className="fixed inset-0 -z-10 animate-fade-in"
             quantity={15}
           />
+          <MotionProvider>
           <AchievementProvider>
             <Preloader>
               <ScrollProgress />
@@ -145,6 +147,7 @@ export default function RootLayout({
               <ElasticCursor />
             </Preloader>
           </AchievementProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

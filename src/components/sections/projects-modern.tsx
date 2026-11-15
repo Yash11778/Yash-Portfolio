@@ -5,13 +5,16 @@ import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
 import allProjects from "@/data/projects";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { RevealHeading } from "@/components/ui/reveal-heading";
+import { SectionDecor } from "@/components/ui/section-decor";
 
 const ProjectsSectionModern = () => {
   const featuredProjects = Array.isArray(allProjects) ? allProjects.slice(0, 6) : [];
 
   return (
-    <section id="projects" className="w-full py-28 px-4 bg-gray-50 dark:bg-[#0d0d0d]">
-      <div className="container mx-auto max-w-6xl">
+    <section id="projects" className="relative w-full py-28 px-4 bg-gray-50">
+      <SectionDecor flip />
+      <div className="relative mx-auto w-full max-w-[1400px] sm:px-4">
 
         {/* Header */}
         <motion.div
@@ -30,14 +33,11 @@ const ProjectsSectionModern = () => {
               View all <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>
-          <h2 className="text-6xl sm:text-7xl font-black text-gray-900 dark:text-white leading-[0.9] tracking-tight">
-            Selected<br />
-            <span className="text-gray-300 dark:text-gray-700">Work</span>
-          </h2>
+          <RevealHeading first="Selected" second="Work" />
         </motion.div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {featuredProjects.map((project: any, idx: number) => {
             const tags = project.skills?.frontend?.slice(0, 3) ?? [];
             const extraCount = (project.skills?.frontend?.length ?? 0) - 3;
@@ -49,7 +49,7 @@ const ProjectsSectionModern = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
                 transition={{ duration: 0.5, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="group bg-white dark:bg-[#111] rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col hover:shadow-xl dark:hover:shadow-black/50 hover:border-gray-200 dark:hover:border-gray-700 transition-all duration-300"
+                className="group bg-white dark:bg-[#111] rounded-2xl border border-gray-200 overflow-hidden flex flex-col shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-gray-300 transition-all duration-300"
               >
                 {/* Image */}
                 <div className="relative aspect-video w-full overflow-hidden bg-gray-100 dark:bg-gray-800/80">
@@ -61,6 +61,7 @@ const ProjectsSectionModern = () => {
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
+                      <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[300%]" />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/55 transition-all duration-300 flex items-center justify-center gap-3">
                         <div className="flex gap-2 opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-300">
                           {project.github && (

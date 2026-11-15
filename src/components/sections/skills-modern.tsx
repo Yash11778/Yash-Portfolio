@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 import dynamic from "next/dynamic";
+import { RevealHeading } from "@/components/ui/reveal-heading";
 
 const KeyboardViewer = dynamic(() => import("@/components/keyboard-viewer"), {
   ssr: false,
@@ -120,10 +121,7 @@ export default function SkillsSectionModern() {
               <span className="text-base leading-none">↗</span>
             </button>
           </div>
-          <h2 className="text-6xl sm:text-7xl font-black text-gray-900 dark:text-white leading-[0.9] tracking-tight">
-            Skills &<br />
-            <span className="text-gray-300 dark:text-gray-700">Expertise</span>
-          </h2>
+          <RevealHeading first="Skills &" second="Expertise" />
         </motion.div>
 
         {/* 3D toggle */}

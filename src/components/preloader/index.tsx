@@ -15,11 +15,14 @@ import gsap from "gsap";
 type PreloaderContextType = {
   isLoading: boolean;
   loadingPercent: number;
+  // Loaded and waiting for the visitor to scroll into the site.
+  isReady: boolean;
   bypassLoading: () => void;
 };
 const INITIAL: PreloaderContextType = {
   isLoading: true,
   loadingPercent: 0,
+  isReady: false,
   bypassLoading: () => {},
 };
 export const preloaderContext = createContext<PreloaderContextType>(INITIAL);
@@ -36,10 +39,11 @@ export const usePreloader = () => {
   }
   return context;
 };
-const LOADING_TIME = 2.5;
+const LOADING_TIME = 1.8;
 function Preloader({ children, disabled = false }: PreloaderProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [loadingPercent, setLoadingPercent] = useState(0);
+  const [isReady, setIsReady] = useState(false);
   const loadingTween = useRef<gsap.core.Tween>();
 
   const bypassLoading = () => {
@@ -58,7 +62,8 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
         setLoadingPercent(loadingPercentRef.current.value);
       },
       onComplete: () => {
-        setIsLoading(false);
+        // Loaded: the intro now waits for the visitor to scroll in.
+        setIsReady(true);
         // observe: this change has not been observed for errors.
         // window.scrollTo(0, 0);
       },
@@ -67,7 +72,7 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
 
   return (
     <preloaderContext.Provider
-      value={{ isLoading, bypassLoading, loadingPercent }}
+      value={{ isLoading, isReady, bypassLoading, loadingPercent }}
     >
       <AnimatePresence mode="wait">{isLoading && <Loader />}</AnimatePresence>
       {children}
