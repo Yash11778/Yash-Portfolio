@@ -6,7 +6,7 @@ export default function JsonLd() {
     "@type": "Person",
     name: config.author,
     url: config.site,
-    image: `${config.site}/logo.png`,
+    image: `${config.site}/assets/me-illustration.webp`,
     email: config.email,
     telephone: config.phone,
     sameAs: [
@@ -16,10 +16,20 @@ export default function JsonLd() {
       config.social.instagram,
     ],
     jobTitle: "Full Stack Developer & AI Builder",
-    worksFor: {
-      "@type": "Organization",
-      name: "Trust Fintech",
+    worksFor: [
+      { "@type": "Organization", name: "Daemons Build" },
+      { "@type": "Organization", name: "Barodynamics Pvt. Ltd." },
+    ],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "St. Vincent Pallotti College of Engineering and Technology (SVPCET), Nagpur",
     },
+    award: [
+      "Top 20 of 9,913+ teams — IIT Kharagpur KDSH 2025",
+      "2nd Prize — NASA International Space Apps Challenge",
+      "1st Prize — GraphRAG Inference Hackathon",
+      "Software Copyright, Government of India — SkillPilot",
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Nagpur",

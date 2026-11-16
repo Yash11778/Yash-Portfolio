@@ -1,17 +1,18 @@
 "use client";
 
-import React, { Suspense, lazy } from "react";
+import React, { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import HeroSectionModern from "@/components/sections/hero-modern";
 import { SectionTracker } from "@/components/achievements/section-tracker";
 import { MarqueeStrip } from "@/components/ui/marquee-strip";
 
-const SkillsSectionModern = lazy(() => import("@/components/sections/skills-modern"));
-const GitHubActivitySection = lazy(() => import("@/components/sections/github-activity-section"));
-const ProjectsSectionModern = lazy(() => import("@/components/sections/projects-modern"));
-const ContactSectionModern = lazy(() => import("@/components/sections/contact-modern"));
-const ExperienceSection = lazy(() => import("@/components/sections/experience"));
-const AchievementsSection = lazy(() => import("@/components/sections/achievements"));
+const SkillsSectionModern = dynamic(() => import("@/components/sections/skills-modern"));
+const GitHubActivitySection = dynamic(() => import("@/components/sections/github-activity-section"));
+const ProjectsSectionModern = dynamic(() => import("@/components/sections/projects-modern"));
+const ContactSectionModern = dynamic(() => import("@/components/sections/contact-modern"));
+const ExperienceSection = dynamic(() => import("@/components/sections/experience"));
+const AchievementsSection = dynamic(() => import("@/components/sections/achievements"));
 
 const SectionLoader = () => (
   <div className="w-full h-48 flex items-center justify-center">

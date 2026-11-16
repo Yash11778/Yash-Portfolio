@@ -83,8 +83,8 @@ const HeroSectionModern = () => {
 
           {/* ——— LEFT ——— */}
           <div className="space-y-6 order-2 lg:order-1">
-            {!isLoading && (
-              <>
+            {/* Always rendered so search engines can read it; re-keyed so the entrance plays after the intro. */}
+            <React.Fragment key={isLoading ? "intro" : "live"}>
                 {/* Available badge */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -206,8 +206,7 @@ const HeroSectionModern = () => {
                   ))}
                   <span className="text-gray-400 text-xs font-bold ml-1">@yashdharme</span>
                 </motion.div>
-              </>
-            )}
+            </React.Fragment>
           </div>
 
           {/* ——— RIGHT ——— */}

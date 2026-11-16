@@ -129,12 +129,22 @@ export default function SkillsSectionModern() {
           {show3D && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 360, opacity: 1 }}
+              animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="mb-10 overflow-hidden rounded-2xl border border-gray-100 dark:border-gray-800 bg-gradient-to-br from-violet-600 to-blue-600"
+              className="relative mb-10 overflow-hidden rounded-2xl border border-gray-900 bg-[#0c0c10] shadow-xl"
             >
-              <div className="h-[360px] w-full"><KeyboardViewer /></div>
+              {/* Dark stage: faint grid and a soft spotlight so the coloured keys stand out */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 60% 55% at 50% 45%, rgba(255,255,255,0.13), transparent 70%), linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
+                  backgroundSize: "100% 100%, 28px 28px, 28px 28px",
+                }}
+              />
+              <div className="relative h-[340px] w-full sm:h-[460px]"><KeyboardViewer /></div>
             </motion.div>
           )}
         </AnimatePresence>

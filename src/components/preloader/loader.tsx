@@ -107,10 +107,10 @@ export default function Loader() {
 
       <motion.div exit={{ y: -80, opacity: 0, transition: { duration: 0.5, ease: EASE } }} className="absolute inset-0">
         {/* Name, set large behind the portrait */}
-        <motion.h1
+        <motion.div
           initial="hidden"
           animate="show"
-          aria-label="Yash Dharme"
+          aria-hidden
           className="absolute inset-x-0 top-[11dvh] flex flex-col items-center font-black leading-[0.88] font-space text-[19vw] lg:top-[7dvh] lg:flex-row lg:justify-center lg:gap-[0.28em] lg:text-[min(11.5vw,25dvh)]"
         >
           {NAME.map((part, p) => (
@@ -130,7 +130,7 @@ export default function Loader() {
               ))}
             </span>
           ))}
-        </motion.h1>
+        </motion.div>
 
         {/* Portrait in a yellow arch, standing on the ground line */}
         <div className="absolute inset-x-0 bottom-[17dvh] flex justify-center">

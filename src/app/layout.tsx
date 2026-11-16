@@ -17,13 +17,14 @@ import { AchievementBadge } from "@/components/achievements/achievement-badge";
 import dynamic from "next/dynamic";
 import JsonLd from "@/components/seo/JsonLd";
 import SmoothScroll from "@/components/smooth-scroll";
+// Rendered on the server too, so the page content inside it is in the HTML search engines read.
+import SocketContextProvider from "@/contexts/socketio";
 import MotionProvider from "@/components/motion-provider";
 
 // Lazy load heavy/optional components
 const ElasticCursor = dynamic(() => import("@/components/ui/ElasticCursor"), { ssr: false });
 const Particles = dynamic(() => import("@/components/Particles"), { ssr: false });
 const EasterEggs = dynamic(() => import("@/components/easter-eggs"), { ssr: false });
-const SocketContextProvider = dynamic(() => import("@/contexts/socketio"), { ssr: false });
 const RemoteCursors = dynamic(() => import("@/components/realtime/remote-cursors"), { ssr: false });
 
 export const metadata: Metadata = {
