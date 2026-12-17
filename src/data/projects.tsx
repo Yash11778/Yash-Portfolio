@@ -853,9 +853,10 @@ const projects: Project[] = [
     category: "Quant Trading / Machine Learning",
     title: "YashXTrade — ML Intraday Desk for NSE",
     src: "/assets/projects-screenshots/yashxtrade/preview.webp",
-    screenshots: ["preview.webp", "login.webp"],
+    screenshots: ["preview.webp", "sign-in.webp"],
     description: "A LightGBM model that scores NSE stocks daily and grades its picks live.",
-    // No live/github: the repo is private and there is no public site.
+    // No github: the repo is private.
+    live: "https://yashxtrade.vercel.app/app",
     skills: {
       frontend: [
         PROJECT_SKILLS.react,
@@ -881,10 +882,11 @@ const projects: Project[] = [
             walk-forward training on daily data for about 2,300 stocks, with a locked hold-out
             period. A FastAPI engine streams updates to the React app. Not investment advice.
           </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
           <SlideShow
             images={[
               `${BASE_PATH}/yashxtrade/preview.webp`,
-              `${BASE_PATH}/yashxtrade/login.webp`,
+              `${BASE_PATH}/yashxtrade/sign-in.webp`,
             ]}
           />
         </div>

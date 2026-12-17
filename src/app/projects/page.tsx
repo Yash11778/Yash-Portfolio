@@ -45,9 +45,10 @@ const PROJECTS: {
     name: "YashXTrade — ML Intraday Desk",
     tag: "AI",
     description: "A private research desk for the Indian stock market. A LightGBM model scores liquid NSE stocks each morning, keeps those expected to beat their trading costs, and grades every pick live against real prices. Built with Python, FastAPI, React, and MongoDB.",
+    liveUrl: "https://yashxtrade.vercel.app/app",
     images: [
       "/assets/projects-screenshots/yashxtrade/preview.webp",
-      "/assets/projects-screenshots/yashxtrade/login.webp",
+      "/assets/projects-screenshots/yashxtrade/sign-in.webp",
     ],
     accent: "bg-neo-purple",
     accentText: "text-white",
