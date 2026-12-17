@@ -1,17 +1,19 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useInView } from "framer-motion";
-import { Trophy, Star, Zap, Globe, Award, Cpu, Medal, Crown, Users, Mic, Megaphone, ShieldCheck, Cloud, BookOpen, TrendingUp, Code2 } from "lucide-react";
+import { Trophy, Star, Zap, Globe, Award, Cpu, Medal, Crown, Users, Mic, Megaphone, ArrowRight, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRef, useEffect } from "react";
+import Link from "next/link";
+import { certifications } from "@/data/certifications";
 import { RevealHeading } from "@/components/ui/reveal-heading";
 import { SectionDecor } from "@/components/ui/section-decor";
 
 const bigStats = [
-  { value: 12,   suffix: "+",  label: "Hackathons",      color: "text-amber-500" },
+  { value: 35,   suffix: "+",  label: "Hackathons & Competitions",      color: "text-amber-500" },
   { value: 5,    suffix: "×",  label: "1st Place Wins",  color: "text-violet-500" },
   { value: 97,   suffix: "",   label: "Cloud Badges",    color: "text-blue-500" },
-  { value: 1,    suffix: "",   label: "Govt. IP Holder", color: "text-emerald-500" },
+  { value: 3,    suffix: "",   label: "Copyrights Filed", color: "text-emerald-500" },
 ];
 
 const hackathons = [
@@ -19,6 +21,7 @@ const hackathons = [
   { event: "HackWise — IIM Indore",   result: "National Finalist",      icon: Star,   level: "prestige" },
   { event: "ETHGlobal 2025",          result: "Selected",               icon: Globe,  level: "prestige" },
   { event: "NASA Space Apps",          result: "2nd Prize",              icon: Medal,  level: "prestige" },
+  { event: "PCEMS 2026 — VNIT Nagpur", result: "SkillPilot Research Paper Presented", icon: FileText, level: "research" },
   { event: "GraphRAG Inference Hackathon", result: "1st Prize",          icon: Cpu,    level: "notable"  },
   { event: "Shardeum Bounty",          result: "1st Prize",              icon: Cpu,    level: "notable"  },
   { event: "WebVenture 2025",          result: "1st Prize",              icon: Award,  level: "local"    },
@@ -42,13 +45,7 @@ const leadershipStats = [
   { value: "1",     label: "Public talk" },
 ];
 
-const certs: { title: string; sub: string; icon: typeof Award; badge?: string }[] = [
-  { title: "Software Copyright — Govt. of India", sub: "SkillPilot · LD-36923/2025-CO", icon: ShieldCheck, badge: "Govt. IP" },
-  { title: "Google Cloud Arcade Champion",        sub: "108K+ pts · 97 Skill Badges · 416 Labs · 28 Games", icon: Cloud, badge: "Champion" },
-  { title: "Joy of Computing Using Python",       sub: "NPTEL · IIT Madras",             icon: BookOpen },
-  { title: "Behavioral Economics",               sub: "NPTEL",                          icon: TrendingUp },
-  { title: "Python Zero to Hero",                sub: "Google Developer Group · VIT-AP", icon: Code2 },
-];
+const featuredCerts = certifications.filter((c) => c.featured);
 
 function AnimatedCounter({ target, suffix, color }: { target: number; suffix: string; color: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -112,7 +109,7 @@ export default function AchievementsSection() {
         {/* Competitions */}
         <div className="mb-14">
           <div className="flex items-center gap-4 mb-6">
-            <p className="text-xs font-bold tracking-[0.25em] text-gray-400 uppercase shrink-0">Competitions</p>
+            <p className="text-xs font-bold tracking-[0.25em] text-gray-400 uppercase shrink-0">Competitions & Research</p>
             <div className="flex-1 h-px bg-gray-100 dark:bg-gray-800" />
             <span className="text-xs text-gray-400 shrink-0">{hackathons.length} events</span>
           </div>
@@ -120,7 +117,8 @@ export default function AchievementsSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
             {hackathons.map((h, i) => {
               const Icon = h.icon;
-              const isPrestige = h.level === "prestige";
+              const isResearch = h.level === "research";
+              const isPrestige = h.level === "prestige" || isResearch;
               const isWinner   = h.result === "1st Prize";
               return (
                 <motion.div
@@ -151,7 +149,7 @@ export default function AchievementsSection() {
                       )}
                       {isPrestige && (
                         <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-gray-900 text-white uppercase tracking-widest shrink-0">
-                          Top Tier
+                          {isResearch ? "Research" : "Top Tier"}
                         </span>
                       )}
                     </div>
@@ -218,10 +216,10 @@ export default function AchievementsSection() {
             <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-200">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-900"><Award className="w-4 h-4 text-white" /></span>
               <p className="text-sm font-bold tracking-[0.15em] text-gray-900 uppercase">Certifications & IP</p>
-              <span className="ml-auto hidden text-xs font-medium text-gray-400 sm:inline">{certs.length} credentials</span>
+              <span className="ml-auto hidden text-xs font-medium text-gray-400 sm:inline">{certifications.length} credentials</span>
             </div>
             <div className="divide-y divide-gray-100">
-              {certs.map((c, i) => {
+              {featuredCerts.map((c, i) => {
                 const CIcon = c.icon;
                 return (
                   <div key={i} className="group/row flex items-center gap-4 px-6 py-3.5 hover:bg-gray-50 transition-colors">
@@ -241,6 +239,13 @@ export default function AchievementsSection() {
                 );
               })}
             </div>
+            <Link
+              href="/certifications"
+              className="group/all mt-auto flex items-center justify-center gap-2 border-t border-gray-200 bg-gray-50 px-6 py-5 text-sm font-bold text-gray-900 transition-colors hover:bg-gray-900 hover:text-white"
+            >
+              View all {certifications.length} credentials
+              <ArrowRight className="h-4 w-4 transition-transform group-hover/all:translate-x-1" />
+            </Link>
           </motion.div>
         </div>
 

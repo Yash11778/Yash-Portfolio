@@ -28,7 +28,7 @@ const tabs = [
     id: "backend", label: "Backend", barColor: "bg-blue-400",
     skills: [
       { name: "Node.js", level: 80 }, { name: "Express.js", level: 75 },
-      { name: "FastAPI", level: 65 }, { name: "REST APIs", level: 75 },
+      { name: "FastAPI", level: 65 },
       { name: "Microservices", level: 55 },
     ],
   },
@@ -44,15 +44,14 @@ const tabs = [
     id: "db", label: "Databases", barColor: "bg-rose-400",
     skills: [
       { name: "MongoDB", level: 80 }, { name: "Supabase", level: 70 },
-      { name: "Database Design", level: 65 }, { name: "Python", level: 80 },
-      { name: "C++ / C", level: 85 },
+      { name: "Database Design", level: 65 }, { name: "SQL", level: 40 },
     ],
   },
   {
     id: "web3", label: "Web3", barColor: "bg-emerald-400",
     skills: [
       { name: "Solidity", level: 40 }, { name: "Smart Contracts", level: 38 },
-      { name: "Web3.js / Ethers", level: 35 }, { name: "dApp Development", level: 33 },
+      { name: "dApp Development", level: 33 },
       { name: "DeFi Protocols", level: 30 },
     ],
   },

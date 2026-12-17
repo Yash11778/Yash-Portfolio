@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, ArrowLeft, ArrowUpRight, Code2 } from "lucide-react";
+import { ExternalLink, ArrowLeft, ArrowUpRight, Code2, Lock } from "lucide-react";
 // @ts-ignore
 import { Splide, SplideSlide } from "@splidejs/react-splide";
 import "@splidejs/react-splide/css/core";
@@ -12,9 +12,68 @@ import "@splidejs/react-splide/css";
 import { MarqueeStrip } from "@/components/ui/marquee-strip";
 import { cn } from "@/lib/utils";
 
-const TAGS = ["All", "Web", "AI", "Web3", "Mobile"];
+const TAGS = ["All", "Games", "Web", "AI", "Web3", "Mobile"];
 
-const PROJECTS = [
+const PROJECTS: {
+  id: number;
+  name: string;
+  tag: string;
+  description: string;
+  link?: string;
+  liveUrl?: string;
+  images: string[];
+  accent: string;
+  accentText: string;
+}[] = [
+  {
+    id: 5,
+    name: "Pen Fight — 3D Multiplayer Game",
+    tag: "Games",
+    description: "The classic Indian classroom game, rebuilt in 3D for the browser. Flick your pen to knock your rival's off the bench, on one device, with a room code, or through live matchmaking. Built with React, Three.js, Rapier physics, and a Node.js WebSocket server.",
+    liveUrl: "https://pen-fight-sg-fuio.onrender.com/",
+    images: [
+      "/assets/projects-screenshots/pen-fight/preview.webp",
+      "/assets/projects-screenshots/pen-fight/gameplay.webp",
+      "/assets/projects-screenshots/pen-fight/classroom.webp",
+      "/assets/projects-screenshots/pen-fight/pens.webp",
+    ],
+    accent: "bg-neo-green",
+    accentText: "text-white",
+  },
+  {
+    id: 8,
+    name: "YashXTrade — ML Intraday Desk",
+    tag: "AI",
+    description: "A private research desk for the Indian stock market. A LightGBM model scores liquid NSE stocks each morning, keeps those expected to beat their trading costs, and grades every pick live against real prices. Built with Python, FastAPI, React, and MongoDB.",
+    images: [
+      "/assets/projects-screenshots/yashxtrade/preview.webp",
+      "/assets/projects-screenshots/yashxtrade/login.webp",
+    ],
+    accent: "bg-neo-purple",
+    accentText: "text-white",
+  },
+  {
+    id: 6,
+    name: "DarkPool DEX — Private Trading",
+    tag: "Web3",
+    description: "A shielded AMM on the Midnight blockchain. Swap amounts stay private through zero-knowledge proofs, which blocks front-running, while pool reserves stay public for fair pricing. Built with React, Node.js, and Compact ZK circuits.",
+    link: "https://github.com/Yash11778/Midnight-",
+    liveUrl: "https://midnight-inky.vercel.app",
+    images: ["/assets/projects-screenshots/darkpool-dex/preview.png"],
+    accent: "bg-neo-blue",
+    accentText: "text-white",
+  },
+  {
+    id: 7,
+    name: "Graph RAG — Knowledge Graph Q&A",
+    tag: "AI",
+    description: "A Q&A system that compares three approaches side by side: plain LLM, vector RAG, and GraphRAG. Measures answer quality, latency, and context on Wikipedia-scale data using Python, FAISS, and TigerGraph.",
+    link: "https://github.com/Yash11778/Graph-RAG",
+    liveUrl: "https://graph-rag-chi.vercel.app/",
+    images: ["/assets/projects-screenshots/graph-rag/preview.png"],
+    accent: "bg-neo-orange",
+    accentText: "text-white",
+  },
   {
     id: 1,
     name: "Hackronyx Website",
@@ -206,14 +265,19 @@ export default function ProjectsPage() {
                           <ExternalLink className="w-4 h-4" /> Live
                         </Link>
                       )}
-                      <Link href={project.link} target="_blank" rel="noopener noreferrer"
+                      {project.link && <Link href={project.link} target="_blank" rel="noopener noreferrer"
                         className={cn(
                           "flex items-center justify-center gap-2 px-4 py-2.5 font-black text-sm neo-border shadow-neo-sm hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all uppercase",
                           project.liveUrl ? "flex-1 bg-black dark:bg-white text-white dark:text-black" : "w-full bg-black dark:bg-white text-white dark:text-black"
                         )}
                       >
                         <Code2 className="w-4 h-4" /> Code
-                      </Link>
+                      </Link>}
+                      {!project.liveUrl && !project.link && (
+                        <span className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 dark:bg-gray-900 text-gray-500 dark:text-gray-400 font-black text-sm neo-border uppercase">
+                          <Lock className="w-4 h-4" /> Private project
+                        </span>
+                      )}
                     </div>
                   </div>
                 </motion.div>

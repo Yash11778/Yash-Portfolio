@@ -38,20 +38,22 @@ import {
 import { TbBrandFramerMotion } from "react-icons/tb";
 const BASE_PATH = "/assets/projects-screenshots";
 
-const ProjectsLinks = ({ live, repo }: { live: string; repo?: string }) => {
+const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => {
   return (
     <div className="flex flex-col md:flex-row items-center justify-start gap-3 my-3 mb-8">
-      <Link
-        className="font-mono underline flex gap-2"
-        rel="noopener"
-        target="_new"
-        href={live}
-      >
-        <Button variant={"default"} size={"sm"}>
-          Visit Website
-          <ArrowUpRight className="ml-3 w-5 h-5" />
-        </Button>
-      </Link>
+      {live && (
+        <Link
+          className="font-mono underline flex gap-2"
+          rel="noopener"
+          target="_new"
+          href={live}
+        >
+          <Button variant={"default"} size={"sm"}>
+            Visit Website
+            <ArrowUpRight className="ml-3 w-5 h-5" />
+          </Button>
+        </Link>
+      )}
       {repo && (
         <Link
           className="font-mono underline flex gap-2"
@@ -337,7 +339,7 @@ export type Project = {
   skills: { frontend: Skill[]; backend: Skill[] };
   content: React.ReactNode | any;
   github?: string;
-  live: string;
+  live?: string;
   description?: string;
 };
 const projects: Project[] = [
@@ -805,6 +807,90 @@ const projects: Project[] = [
   // },
 
   // +
+  {
+    id: "pen-fight",
+    category: "3D Multiplayer Game",
+    title: "Pen Fight — 3D Multiplayer Browser Game",
+    src: "/assets/projects-screenshots/pen-fight/preview.webp",
+    screenshots: ["preview.webp", "gameplay.webp", "classroom.webp", "pens.webp"],
+    description: "The Indian classroom classic in 3D. Flick your rival's pen off the bench, locally or online.",
+    live: "https://pen-fight-sg-fuio.onrender.com/",
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.react,
+        { title: "Three.js", bg: "black", fg: "white", icon: null },
+        { title: "WebSockets", bg: "black", fg: "white", icon: null },
+        { title: "Rapier Physics", bg: "black", fg: "white", icon: null },
+        PROJECT_SKILLS.vite,
+      ],
+      backend: [PROJECT_SKILLS.node, PROJECT_SKILLS.mongo],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono">
+            Pen Fight brings the classic Indian classroom game to the browser in 3D. Drag back,
+            release, and flick your rival&apos;s pen off the school bench before yours falls. Play on
+            one shared device, invite a friend with a four-digit room code, or use Quick Match.
+            The Node.js server runs the physics for online matches, so both players always see
+            the same result, and dropped players can reconnect to their seat.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <SlideShow
+            images={[
+              `${BASE_PATH}/pen-fight/preview.webp`,
+              `${BASE_PATH}/pen-fight/gameplay.webp`,
+              `${BASE_PATH}/pen-fight/classroom.webp`,
+              `${BASE_PATH}/pen-fight/pens.webp`,
+            ]}
+          />
+        </div>
+      );
+    },
+  },
+  {
+    id: "yashxtrade",
+    category: "Quant Trading / Machine Learning",
+    title: "YashXTrade — ML Intraday Desk for NSE",
+    src: "/assets/projects-screenshots/yashxtrade/preview.webp",
+    screenshots: ["preview.webp", "login.webp"],
+    description: "A LightGBM model that scores NSE stocks daily and grades its picks live.",
+    // No live/github: the repo is private and there is no public site.
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.react,
+        PROJECT_SKILLS.vite,
+        { title: "Live Streaming (SSE)", bg: "black", fg: "white", icon: null },
+      ],
+      backend: [
+        PROJECT_SKILLS.python,
+        { title: "FastAPI", bg: "black", fg: "white", icon: null },
+        { title: "LightGBM", bg: "black", fg: "white", icon: null },
+        PROJECT_SKILLS.mongo,
+        PROJECT_SKILLS.docker,
+      ],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono">
+            YashXTrade is a private intraday research desk for the Indian stock market. Each
+            morning a LightGBM model scores liquid NSE stocks at the opening auction price and
+            keeps only those whose expected move beats their own trading costs. Every pick is then
+            graded live against real prices on a scorecard. The model uses 27 features and
+            walk-forward training on daily data for about 2,300 stocks, with a locked hold-out
+            period. A FastAPI engine streams updates to the React app. Not investment advice.
+          </TypographyP>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/yashxtrade/preview.webp`,
+              `${BASE_PATH}/yashxtrade/login.webp`,
+            ]}
+          />
+        </div>
+      );
+    },
+  },
   { // 00. DarkPool DEX project
     id: "darkpool-dex",
     category: "Privacy-preserving DeFi / Zero-Knowledge Applications",

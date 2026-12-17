@@ -254,7 +254,7 @@ const HeroSectionModern = () => {
             <div className="grid grid-cols-3 gap-3 w-full max-w-sm lg:max-w-none">
               {[
                 { value: 1, suffix: ".5Y", label: "Experience", bg: "bg-neo-yellow", color: "text-black" },
-                { value: 12, suffix: "+", label: "Hackathons", bg: "bg-neo-blue", color: "text-white" },
+                { value: 35, suffix: "+", label: "Hacks & Contests", bg: "bg-neo-blue", color: "text-white" },
                 { value: 5, suffix: "×", label: "1st Prize", bg: "bg-neo-purple", color: "text-white" },
               ].map((s) => (
                 <motion.div

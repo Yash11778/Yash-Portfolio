@@ -27,8 +27,10 @@ export default function JsonLd() {
     award: [
       "Top 20 of 9,913+ teams — IIT Kharagpur KDSH 2025",
       "2nd Prize — NASA International Space Apps Challenge",
+      "Research paper presented — PCEMS 2026, VNIT Nagpur",
       "1st Prize — GraphRAG Inference Hackathon",
-      "Software Copyright, Government of India — SkillPilot",
+      "Copyright, Government of India — SkillPilot",
+      "Software Copyright, Government of India — QuantLabs",
     ],
     address: {
       "@type": "PostalAddress",

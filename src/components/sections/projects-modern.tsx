@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Github, ArrowUpRight, Lock } from "lucide-react";
 import allProjects from "@/data/projects";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -81,6 +81,11 @@ const ProjectsSectionModern = () => {
                             >
                               <ArrowUpRight className="w-3.5 h-3.5" /> Live
                             </a>
+                          )}
+                          {!project.github && !project.live && (
+                            <span className="flex items-center gap-1.5 px-4 py-2 bg-white text-gray-900 rounded-xl text-xs font-semibold">
+                              <Lock className="w-3.5 h-3.5" /> Private project
+                            </span>
                           )}
                         </div>
                       </div>

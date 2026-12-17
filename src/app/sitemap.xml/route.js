@@ -6,6 +6,7 @@ export async function GET() {
     { path: "", priority: "1.0", changefreq: "monthly" },
     { path: "/about", priority: "0.9", changefreq: "monthly" },
     { path: "/projects", priority: "0.9", changefreq: "weekly" },
+    { path: "/certifications", priority: "0.8", changefreq: "monthly" },
     { path: "/contact", priority: "0.8", changefreq: "monthly" },
     { path: "/blog", priority: "0.7", changefreq: "weekly" },
   ];
